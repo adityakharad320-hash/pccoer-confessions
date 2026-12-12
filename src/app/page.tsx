@@ -40,6 +40,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         <p className="mt-1 text-xl italic">Anonymous. Reviewed before it appears.</p>
       </header>
       <Link href="/rules">Rules</Link>
+      {user && <Link href="/match">Secret Match</Link>}
 
       {typeof error === "string" && errors[error] && (
         <p role="alert" className="border-l-2 border-foreground pl-4 font-medium">

@@ -26,7 +26,7 @@ src/proxy.ts    keeps sign-in cookies fresh
 src/app/rules/  public rules page
 src/app/privacy/ public privacy page
 src/app/removal/ how to remove a post
-src/app/match/  Secret Match server functions (no screens yet)
+src/app/match/  Secret Match page and server functions
 supabase/       SQL to run by hand in Supabase
 public/         images and other static files
 .env.local      secrets on this computer (never committed)
@@ -114,3 +114,12 @@ Update this section at the end of every stage.
 - Not built: reveal or decline buttons' functions (needs a record of who revealed, and a way to name the other person, as only hashes are stored); admin counts screen.
 - Owner agreed (2026-12-12) how reveal names the other person: the student types the email they picked and the server says whether that pick matched. Nothing readable is stored.
 - Limit to tell students honestly: whoever holds both `PEPPER` and the database can work out who picked whom. Privacy page does not mention Secret Match yet.
+
+**Stage 10: Secret Match page (2026-12-12, branch `feature/secret-match-backend`)**
+
+- Done: `/match` (18+ tick box, add a pick, "X of 5", remove by email, remove all, stop matching, countdown to Friday 8pm India time); link on the home page when signed in. Lint and build pass.
+- Checked in a browser: signed-out view only. No signed-in action has been tried.
+- Re-picking a matched person shows "saved" (level unchanged), so nothing leaks before Match Night.
+- "Stop matching" is a one-time delete, not a stored on/off setting. Old declined match rows from removed picks stay (hashes only).
+- Not built: results at Friday 8pm. Nothing happens at that time yet. `listMatches` does not check the time: it must before any screen uses it.
+- Privacy page still does not mention Secret Match; do that before launch.

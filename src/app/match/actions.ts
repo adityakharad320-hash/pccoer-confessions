@@ -3,6 +3,7 @@
 // Secret Match server functions. Each one works out who is asking from the
 // sign-in cookie; none of them accepts "who I am" from the browser.
 
+import { redirect } from "next/navigation";
 import { isCollegeEmail } from "@/lib/college";
 import { normaliseEmail, pairHashes, personHash } from "@/lib/match-hash";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -52,7 +53,10 @@ export async function addPick(targetEmail: string, level: string) {
     p_level: level,
   });
   if (error) throw new Error("Could not save the pick");
-  return data as "ok" | "self" | "locked" | "max_active" | "max_today";
+  // "locked" means they already matched. Saying so would give the result away
+  // before Match Night, so it looks the same as a normal save.
+  if (data === "locked") return "ok";
+  return data as "ok" | "self" | "max_active" | "max_today";
 }
 
 export async function removePick(pickId: string) {
@@ -88,6 +92,77 @@ export async function listMatches() {
     status: string;
     week: string;
   }[];
+}
+
+// The student types the email again, as only hashes are stored.
+export async function removePickByEmail(targetEmail: string) {
+  const target = normaliseEmail(String(targetEmail));
+  if (!isCollegeEmail(target)) return "bad_email";
+  const user = await getAdultPicker();
+  const { pair } = pairHashes(personHash(user.email!), personHash(target));
+  return (await removePick(pair)) ? "removed" : "not_found";
+}
+
+export async function removeAllPicks() {
+  for (const pick of await listPicks()) await removePick(pick.id);
+}
+
+// Deletes my picks and every match made from them.
+export async function stopMatching() {
+  const user = await getAdultPicker();
+  const db = createAdminClient();
+  const picker = personHash(user.email!);
+  const mine = await db
+    .from("picks")
+    .select("pair_hash, reverse_hash")
+    .eq("picker_hash", picker);
+  if (mine.error) throw new Error("Could not stop matching");
+
+  // Same value as the pair_id function in supabase/secret-match.sql.
+  const ids = mine.data.map((p) =>
+    [p.pair_hash, p.reverse_hash].sort().join(":"),
+  );
+  const deleteMatches = async () => {
+    if (!ids.length) return;
+    const { error } = await db.from("matches").delete().in("pair_id", ids);
+    if (error) throw new Error("Could not stop matching");
+  };
+  // Matches go first, so a failure can be retried. They are deleted again
+  // afterwards in case one was made in between.
+  await deleteMatches();
+  const { error } = await db.from("picks").delete().eq("picker_hash", picker);
+  if (error) throw new Error("Could not stop matching");
+  await deleteMatches();
+}
+
+// The forms on /match. Only a short code goes in the address, never an email.
+export async function confirmAdultForm(formData: FormData) {
+  if (formData.get("adult") === "on") await confirmAdult();
+  redirect("/match");
+}
+
+export async function addPickForm(formData: FormData) {
+  const result = await addPick(
+    String(formData.get("email") ?? ""),
+    String(formData.get("level") ?? ""),
+  );
+  redirect(`/match?result=${result}`);
+}
+
+export async function removePickForm(formData: FormData) {
+  const result = await removePickByEmail(String(formData.get("email") ?? ""));
+  redirect(`/match?result=${result}`);
+}
+
+export async function removeAllForm() {
+  await removeAllPicks();
+  redirect("/match?result=removed_all");
+}
+
+export async function stopMatchingForm(formData: FormData) {
+  if (formData.get("sure") !== "on") redirect("/match");
+  await stopMatching();
+  redirect("/match?result=stopped");
 }
 
 // Admin: totals only, never rows.
