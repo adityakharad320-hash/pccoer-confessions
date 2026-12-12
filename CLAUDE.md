@@ -26,6 +26,7 @@ src/proxy.ts    keeps sign-in cookies fresh
 src/app/rules/  public rules page
 src/app/privacy/ public privacy page
 src/app/removal/ how to remove a post
+src/app/match/  Secret Match server functions (no screens yet)
 supabase/       SQL to run by hand in Supabase
 public/         images and other static files
 .env.local      secrets on this computer (never committed)
@@ -97,3 +98,18 @@ Update this section at the end of every stage.
 - NOT built, so the pages do not claim them: reactions, reports, banning a poster's hash, self-harm flagging. Banning cannot work while posts hold no author data (rule 1).
 - Posts have no links of their own, so removal asks for the post text and date.
 - Deploy: not started. There is no GitHub remote yet.
+
+**Stage 8: paper-note design (2026-12-12, branch `design/paper-note`)**
+
+- Done: all pages restyled (visual only); `not-found.tsx` added. Lint and build pass.
+- No dark mode, on purpose. Red (`--accent`) is only for the approved stamp and links.
+- Topic labels not shown: posts have no topic field.
+- Not checked in a browser: the signed-in home page and `/admin`.
+
+**Stage 9: Secret Match data layer (2026-12-12, branch `feature/secret-match-backend`)**
+
+- Done, no UI: `supabase/secret-match.sql` (+ `secret-match-tests.sql`), `src/lib/match-hash.ts`, `src/app/match/actions.ts`. SQL tested on a local in-memory Postgres; lint and build pass.
+- Not done: SQL not yet run in Supabase; server functions never called with a real sign-in; `PEPPER` not set on a host. Never change `PEPPER`.
+- Choices: Gmail dots stripped only for Gmail addresses; targets must be `@pccoer.in`; 18+ is self-declared (`app_metadata.adult`); a matched pick cannot change level; removing it declines the match for good; "today" is India time.
+- Not built: reveal or decline buttons' functions (needs a record of who revealed, and a way to name the other person, as only hashes are stored); admin counts screen.
+- Limit to tell students honestly: whoever holds both `PEPPER` and the database can work out who picked whom. Privacy page does not mention Secret Match yet.
