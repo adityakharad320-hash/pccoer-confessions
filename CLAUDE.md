@@ -109,7 +109,7 @@ Update this section at the end of every stage.
 **Stage 9: Secret Match data layer (2026-12-12, branch `feature/secret-match-backend`)**
 
 - Done, no UI: `supabase/secret-match.sql` (+ `secret-match-tests.sql`), `src/lib/match-hash.ts`, `src/app/match/actions.ts`. SQL tested on a local in-memory Postgres; lint and build pass.
-- Not done: SQL not yet run in Supabase; server functions never called with a real sign-in; `PEPPER` not set on a host. Never change `PEPPER`.
+- SQL run in Supabase; checked: server reads work, visitors are refused. Not done: server functions never called with a real sign-in; `PEPPER` not set on a host. Never change `PEPPER`.
 - Choices: Gmail dots stripped only for Gmail addresses; targets must be `@pccoer.in`; 18+ is self-declared (`app_metadata.adult`); a matched pick cannot change level; removing it declines the match for good; "today" is India time.
 - Not built: reveal or decline buttons' functions (needs a record of who revealed, and a way to name the other person, as only hashes are stored); admin counts screen.
 - Limit to tell students honestly: whoever holds both `PEPPER` and the database can work out who picked whom. Privacy page does not mention Secret Match yet.
