@@ -112,4 +112,5 @@ Update this section at the end of every stage.
 - SQL run in Supabase; checked: server reads work, visitors are refused; owner ran all 3 SQL tests, all passed. Not done: server functions never called with a real sign-in; `PEPPER` not set on a host. Never change `PEPPER`.
 - Choices: Gmail dots stripped only for Gmail addresses; targets must be `@pccoer.in`; 18+ is self-declared (`app_metadata.adult`); a matched pick cannot change level; removing it declines the match for good; "today" is India time.
 - Not built: reveal or decline buttons' functions (needs a record of who revealed, and a way to name the other person, as only hashes are stored); admin counts screen.
+- Owner agreed (2026-12-12) how reveal names the other person: the student types the email they picked and the server says whether that pick matched. Nothing readable is stored.
 - Limit to tell students honestly: whoever holds both `PEPPER` and the database can work out who picked whom. Privacy page does not mention Secret Match yet.
