@@ -3,11 +3,11 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 
 export default function PrivacyPage() {
   return (
-    <main className="mx-auto w-full max-w-xl space-y-4 p-6">
-      <h1 className="text-2xl font-semibold">Privacy</h1>
+    <main className="mx-auto w-full max-w-xl space-y-6 px-6 py-12">
+      <h1 className="text-4xl leading-tight font-medium">Privacy</h1>
 
-      <h2 className="text-lg font-semibold">What is stored</h2>
-      <ul className="list-disc space-y-2 pl-5">
+      <h2 className="pt-4 text-2xl font-medium">What is stored</h2>
+      <ul className="list-disc space-y-3 pl-5">
         <li>The post text, its date, and whether it was approved or rejected.</li>
         <li>
           A salted hash of your email with a count, to limit you to 3 posts a
@@ -24,30 +24,30 @@ export default function PrivacyPage() {
         </li>
       </ul>
 
-      <h2 className="text-lg font-semibold">What is not stored</h2>
+      <h2 className="pt-4 text-2xl font-medium">What is not stored</h2>
       <p>
         The site saves no link between a post and your email or name. Anything
         you write inside a post is stored as written.
       </p>
 
-      <h2 className="text-lg font-semibold">What the admin sees</h2>
+      <h2 className="pt-4 text-2xl font-medium">What the admin sees</h2>
       <p>
         The admin reads every post before it appears. The admin page shows the
         post text, not who wrote it.
       </p>
 
-      <h2 className="text-lg font-semibold">Deleting your account</h2>
+      <h2 className="pt-4 text-2xl font-medium">Deleting your account</h2>
       <p>
         Write to <span className="break-all font-medium">{CONTACT_EMAIL}</span>{" "}
         from your college address and ask for your account to be deleted. Your
         posts cannot be found from your account, so to remove one see{" "}
-        <Link href="/removal" className="underline">
+        <Link href="/removal">
           how to remove a post
         </Link>
         .
       </p>
 
-      <Link href="/" className="underline">
+      <Link href="/" className="inline-block">
         Back to confessions
       </Link>
     </main>

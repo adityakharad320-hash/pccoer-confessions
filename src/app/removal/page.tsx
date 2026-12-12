@@ -3,8 +3,8 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 
 export default function RemovalPage() {
   return (
-    <main className="mx-auto w-full max-w-xl space-y-4 p-6">
-      <h1 className="text-2xl font-semibold">How to remove a post</h1>
+    <main className="mx-auto w-full max-w-xl space-y-6 px-6 py-12">
+      <h1 className="text-4xl leading-tight font-medium">How to remove a post</h1>
       <p>
         Write to <span className="break-all font-medium">{CONTACT_EMAIL}</span>{" "}
         with the text of the post and the date shown under it.
@@ -14,7 +14,7 @@ export default function RemovalPage() {
         A removed post disappears from the wall. A hidden copy stays in the
         database.
       </p>
-      <Link href="/" className="underline">
+      <Link href="/" className="inline-block">
         Back to confessions
       </Link>
     </main>

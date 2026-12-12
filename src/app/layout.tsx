@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Caveat, IBM_Plex_Mono, Newsreader } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -22,19 +29,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${newsreader.variable} ${caveat.variable} ${plexMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         {children}
-        <footer className="mt-auto space-y-2 border-t p-6 text-center text-sm">
-          <nav className="flex flex-wrap justify-center gap-x-4 gap-y-2 underline">
+        <footer className="mx-auto mt-auto w-full max-w-xl space-y-3 border-t border-foreground/20 px-6 py-10 text-base">
+          <nav className="flex flex-wrap gap-x-5 gap-y-2">
             <Link href="/rules">Rules</Link>
             <Link href="/removal">Remove a post</Link>
             <Link href="/privacy">Privacy</Link>
           </nav>
           <p>
             If you&apos;re struggling, iCall:{" "}
-            <a href="tel:9152987821" className="underline">
+            <a href="tel:9152987821">
               9152987821
             </a>
           </p>

@@ -15,8 +15,11 @@ const errors: Record<string, string> = {
   save: "Your post could not be saved. Please try later.",
 };
 
-const button =
-  "rounded-full bg-foreground px-6 py-3 font-medium text-background";
+const button = "border border-foreground px-5 py-3";
+
+// A small tilt between -1.5 and 1.5 degrees. It comes from the post's id,
+// so each slip keeps the same angle on every visit.
+const tilt = (id: string) => (parseInt(id.slice(0, 6), 16) % 31) / 10 - 1.5;
 
 export default async function Home({ searchParams }: PageProps<"/">) {
   const { error, sent } = await searchParams;
@@ -31,14 +34,15 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     .limit(100);
 
   return (
-    <main className="flex flex-1 flex-col items-center gap-6 p-8 text-center">
-      <h1 className="text-3xl font-semibold">PCCOE&amp;R Confessions</h1>
-      <Link href="/rules" className="underline">
-        Rules
-      </Link>
+    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-start gap-8 px-6 py-12">
+      <header>
+        <h1 className="text-5xl leading-tight font-medium">Say it here.</h1>
+        <p className="mt-1 text-xl italic">Anonymous. Reviewed before it appears.</p>
+      </header>
+      <Link href="/rules">Rules</Link>
 
       {typeof error === "string" && errors[error] && (
-        <p role="alert" className="text-red-600">
+        <p role="alert" className="border-l-2 border-foreground pl-4 font-medium">
           {errors[error]}
         </p>
       )}
@@ -47,18 +51,18 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
       {user || admin ? (
         <>
-          <p>Signed in as {(user ?? admin)!.email}</p>
-          {admin && <a href="/admin" className="underline">Moderate posts</a>}
+          <p className="font-mono text-sm break-all">Signed in as {(user ?? admin)!.email}</p>
+          {admin && <a href="/admin">Moderate posts</a>}
           {user && (
-            <form action={submitPost} className="flex w-full max-w-xl flex-col items-center gap-3">
+            <form action={submitPost} className="flex w-full flex-col items-start gap-4">
               <textarea name="body" required maxLength={1000} rows={4}
                 aria-label="Your confession" placeholder="Write your confession"
-                className="w-full rounded-lg border p-3" />
+                className="w-full border border-foreground/40 bg-transparent p-4 font-hand text-2xl" />
               <button className={button}>Post anonymously</button>
             </form>
           )}
           <form action={signOut}>
-            <button className={button}>Sign out</button>
+            <button className="underline underline-offset-4">Sign out</button>
           </form>
         </>
       ) : (
@@ -67,16 +71,25 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         </form>
       )}
 
-      <section className="w-full max-w-xl space-y-3 text-left">
+      <section className="mt-6 w-full space-y-10">
         {posts?.length ? (
           posts.map((post) => (
-            <article key={post.id} className="rounded-lg border p-4">
-              <p className="whitespace-pre-wrap break-words">{post.body}</p>
-              <p className="mt-2 text-sm opacity-60">{post.created_on}</p>
+            <article
+              key={post.id}
+              style={{ rotate: `${tilt(post.id)}deg` }}
+              className="border border-foreground/30 px-6 pt-5 pb-4"
+            >
+              <p className="font-hand text-3xl leading-snug whitespace-pre-wrap break-words">{post.body}</p>
+              <div className="mt-6 flex items-end justify-between gap-4">
+                <p className="font-mono text-xs">{post.created_on}</p>
+                <span className="flex size-18 shrink-0 -rotate-12 items-center justify-center rounded-full border-2 border-accent font-mono text-[0.625rem] font-medium tracking-wider text-accent uppercase">
+                  approved
+                </span>
+              </div>
             </article>
           ))
         ) : (
-          <p className="text-center opacity-60">No confessions yet.</p>
+          <p className="italic">No confessions yet.</p>
         )}
       </section>
     </main>
