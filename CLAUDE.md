@@ -19,6 +19,10 @@ An anonymous confession wall for one college only: PCCOE&R.
 
 ```
 src/app/        pages, layouts and global styles (App Router)
+src/app/auth/   sign-in and sign-out actions, Google callback route
+src/lib/        shared code: college-domain check, Supabase client
+src/proxy.ts    keeps sign-in cookies fresh
+supabase/       SQL to run by hand in Supabase
 public/         images and other static files
 .env.local      secrets on this computer (never committed)
 CLAUDE.md       these notes and rules
@@ -56,3 +60,11 @@ Update this section at the end of every stage.
 - Not built yet: the sign-in button, the callback route, and the server-side `@pccoer.in` check. Sign-in has never been tried.
 - Next: build sign-in, when the owner asks.
 - Open question before building posting: a salted hash of a college email can be reversed by anyone who has both the salt and the database (they can hash every student's address and compare). Decide where the hash is stored so it does not identify a post's author.
+
+**Stage 4: sign-in code (2026-12-12, branch `feature/google-sign-in`)**
+
+- Done: Google sign-in button, callback, sign-out and server-side `@pccoer.in` check. Build and lint pass. Tested as far as Google's sign-in screen.
+- Not tested: a full sign-in with a college account, rejection of another address, sign-out.
+- Always use `getCollegeUser()` from `src/lib/supabase/server.ts` to decide who is signed in. A Supabase session alone does not prove a college address.
+- Owner still to do: run `supabase/college-email-only.sql` and enable it as the Before User Created hook; turn off the Email sign-in provider in Supabase.
+- The admin's Gmail cannot sign in yet; decide this when building the admin page.
