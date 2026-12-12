@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { isCollegeEmail } from "@/lib/college";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, isAdminEmail } from "@/lib/supabase/server";
 
 // Google sends the user back here after they choose an account.
 export async function GET(request: NextRequest) {
@@ -12,7 +12,8 @@ export async function GET(request: NextRequest) {
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
 
     if (!error) {
-      if (isCollegeEmail(data.user.email)) return NextResponse.redirect(home);
+      const email = data.user.email;
+      if (isCollegeEmail(email) || isAdminEmail(email)) return NextResponse.redirect(home);
       await supabase.auth.signOut();
       home.searchParams.set("error", "domain");
       return NextResponse.redirect(home);

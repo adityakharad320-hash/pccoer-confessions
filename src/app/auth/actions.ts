@@ -2,7 +2,6 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import { COLLEGE_DOMAIN } from "@/lib/college";
 import { createClient } from "@/lib/supabase/server";
 
 export async function signInWithGoogle() {
@@ -13,8 +12,8 @@ export async function signInWithGoogle() {
     provider: "google",
     options: {
       redirectTo: `${origin}/auth/callback`,
-      // "hd" only suggests the college account; the real check is on the server.
-      queryParams: { hd: COLLEGE_DOMAIN, prompt: "select_account" },
+      // The admin uses a different address, so no domain is suggested.
+      queryParams: { prompt: "select_account" },
     },
   });
 

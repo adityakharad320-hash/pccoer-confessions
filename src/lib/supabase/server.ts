@@ -36,3 +36,18 @@ export async function getCollegeUser() {
   if (!user?.email_confirmed_at || !isCollegeEmail(user.email)) return null;
   return user;
 }
+
+export function isAdminEmail(email: string | null | undefined) {
+  const admin = process.env.ADMIN_EMAIL?.toLowerCase();
+  return !!admin && email?.toLowerCase() === admin;
+}
+
+export async function getAdminUser() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (!user?.email_confirmed_at || !isAdminEmail(user.email)) return null;
+  return user;
+}

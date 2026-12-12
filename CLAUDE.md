@@ -21,6 +21,7 @@ An anonymous confession wall for one college only: PCCOE&R.
 src/app/        pages, layouts and global styles (App Router)
 src/app/auth/   sign-in and sign-out actions, Google callback route
 src/lib/        shared code: college-domain check, Supabase client
+src/app/admin/  moderation page (admin only)
 src/proxy.ts    keeps sign-in cookies fresh
 supabase/       SQL to run by hand in Supabase
 public/         images and other static files
@@ -67,4 +68,12 @@ Update this section at the end of every stage.
 - Not tested: a full sign-in with a college account, rejection of another address, sign-out.
 - Always use `getCollegeUser()` from `src/lib/supabase/server.ts` to decide who is signed in. A Supabase session alone does not prove a college address.
 - Owner still to do: run `supabase/college-email-only.sql` and enable it as the Before User Created hook; turn off the Email sign-in provider in Supabase.
-- The admin's Gmail cannot sign in yet; decide this when building the admin page.
+- Sign-in confirmed working by the owner with a college account.
+
+**Stage 5: posting and moderation (2026-12-12)**
+
+- Done: post form, public wall, `/admin` approval page; `supabase/posts.sql`. Limit 3 posts per day.
+- Anonymity: posts hold no author data. The salted email hash is only in `post_limits`, with no post id and no time, and old days are deleted.
+- The admin (`ADMIN_EMAIL`) may sign in but cannot post. The live hook SQL must allow that address too (not stored in git).
+- The owner is low on AI usage: keep replies short.
+- Still to do: owner runs the SQL and enables the hook; end-to-end test; deploy.
