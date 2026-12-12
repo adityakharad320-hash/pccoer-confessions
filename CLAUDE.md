@@ -122,4 +122,4 @@ Update this section at the end of every stage.
 - Re-picking a matched person shows "saved" (level unchanged), so nothing leaks before Match Night.
 - "Stop matching" is a one-time delete, not a stored on/off setting. Old declined match rows from removed picks stay (hashes only).
 - Not built: results at Friday 8pm. Nothing happens at that time yet. `listMatches` does not check the time: it must before any screen uses it.
-- Privacy page still does not mention Secret Match; do that before launch.
+- Privacy page has a Secret Match section. Keep it true if the stored data changes.
