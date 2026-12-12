@@ -24,6 +24,8 @@ src/lib/        shared code: college-domain check, Supabase client
 src/app/admin/  moderation page (admin only)
 src/proxy.ts    keeps sign-in cookies fresh
 src/app/rules/  public rules page
+src/app/privacy/ public privacy page
+src/app/removal/ how to remove a post
 supabase/       SQL to run by hand in Supabase
 public/         images and other static files
 .env.local      secrets on this computer (never committed)
@@ -87,3 +89,11 @@ Update this section at the end of every stage.
 - The admin's pending list labels "mentions a person" (title + capitalised word, or `@name`).
 - Rules page: names only in positive or neutral ways; posts that target, accuse or embarrass a named person are rejected.
 - No self-harm handling exists yet. The owner believes it does; confirm what it should do before launch.
+
+**Stage 7: info pages and deploy (2026-12-12, branch `feature/info-pages`)**
+
+- Done: Rules updated; Privacy and Removal pages; footer (links and iCall number) on every page. Lint and build pass; pages not checked in a browser.
+- Before launch: replace the placeholder in `src/lib/contact.ts`; get the owner's domain.
+- NOT built, so the pages do not claim them: reactions, reports, banning a poster's hash, self-harm flagging. Banning cannot work while posts hold no author data (rule 1).
+- Posts have no links of their own, so removal asks for the post text and date.
+- Deploy: not started. There is no GitHub remote yet.
