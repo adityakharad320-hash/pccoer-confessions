@@ -47,5 +47,12 @@ Update this section at the end of every stage.
 
 - Done: Supabase project `pccoer-confessions` created; `.env.local` filled in; URL and both keys tested and working.
 - `.env.local` holds `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `ADMIN_EMAIL`, `EMAIL_HASH_SALT`.
-- Next: choose the sign-in method. `pccoer.in` mail is handled by Google, so Google sign-in limited to that domain is the likely choice (not yet confirmed or set up).
+
+**Stage 3: Google sign-in settings (2026-12-12)**
+
+- Sign-in method: Google, to be limited to `@pccoer.in` (the owner confirmed students have these accounts).
+- Done: Google Cloud project and web client created; Google provider enabled in Supabase (checked); Site URL and redirect URL set to `http://localhost:3000` (as instructed, not independently checked).
+- The Google app stays in **Testing** mode: only listed test users can sign in (test users not yet confirmed). Publish it before launch.
+- Not built yet: the sign-in button, the callback route, and the server-side `@pccoer.in` check. Sign-in has never been tried.
+- Next: build sign-in, when the owner asks.
 - Open question before building posting: a salted hash of a college email can be reversed by anyone who has both the salt and the database (they can hash every student's address and compare). Decide where the hash is stored so it does not identify a post's author.
