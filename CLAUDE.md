@@ -76,4 +76,6 @@ Update this section at the end of every stage.
 - Anonymity: posts hold no author data. The salted email hash is only in `post_limits`, with no post id and no time, and old days are deleted.
 - The admin (`ADMIN_EMAIL`) may sign in but cannot post. The live hook SQL must allow that address too (not stored in git).
 - The owner is low on AI usage: keep replies short.
-- Still to do: owner runs the SQL and enables the hook; end-to-end test; deploy.
+- SQL run; owner confirmed posting and approval work.
+- Not confirmed: hook switched on and Email provider off (Supabase settings).
+- Still to do: deploy, then publish the Google app out of Testing.
