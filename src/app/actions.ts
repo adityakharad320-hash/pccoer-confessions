@@ -2,6 +2,7 @@
 
 import { createHmac } from "node:crypto";
 import { redirect } from "next/navigation";
+import { hasContactDetails } from "@/lib/checks";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getCollegeUser } from "@/lib/supabase/server";
 
@@ -11,6 +12,7 @@ export async function submitPost(formData: FormData) {
 
   const body = String(formData.get("body") ?? "").replace(/\r\n/g, "\n").trim();
   if (!body || body.length > 1000) redirect("/?error=length");
+  if (hasContactDetails(body)) redirect("/?error=contact");
 
   const salt = process.env.EMAIL_HASH_SALT;
   if (!salt) throw new Error("EMAIL_HASH_SALT is not set");

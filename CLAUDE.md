@@ -23,6 +23,7 @@ src/app/auth/   sign-in and sign-out actions, Google callback route
 src/lib/        shared code: college-domain check, Supabase client
 src/app/admin/  moderation page (admin only)
 src/proxy.ts    keeps sign-in cookies fresh
+src/app/rules/  public rules page
 supabase/       SQL to run by hand in Supabase
 public/         images and other static files
 .env.local      secrets on this computer (never committed)
@@ -79,3 +80,10 @@ Update this section at the end of every stage.
 - SQL run; owner confirmed posting and approval work.
 - Not confirmed: hook switched on and Email provider off (Supabase settings).
 - Still to do: deploy, then publish the Google app out of Testing.
+
+**Stage 6: names and contact details (2026-12-12)**
+
+- Posts are blocked for phone numbers, emails, links and social handles (`src/lib/checks.ts`). Names are allowed, including plain `@Name`; `@` words with digits, `_` or `.` count as handles.
+- The admin's pending list labels "mentions a person" (title + capitalised word, or `@name`).
+- Rules page: names only in positive or neutral ways; posts that target, accuse or embarrass a named person are rejected.
+- No self-harm handling exists yet. The owner believes it does; confirm what it should do before launch.
