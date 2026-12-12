@@ -5,12 +5,15 @@ import { getCollegeUser } from "@/lib/supabase/server";
 import {
   addPickForm,
   confirmAdultForm,
+  hasBeenPicked,
   listPicks,
   removeAllForm,
   removePickForm,
+  setHintForm,
   stopMatchingForm,
 } from "./actions";
 import { Countdown } from "./countdown";
+import { InviteLink } from "./invite";
 
 // This page depends on who is signed in, so it is built fresh for each visit.
 export const instant = false;
@@ -34,6 +37,15 @@ const levels = [
   ["crush", "Crush"],
 ];
 
+const hintExplained = (
+  <p>
+    Hint: if someone picks you, this page says &quot;Someone has picked
+    you&quot;. It never says who, how many, or their branch or year. So the
+    person you pick may see it too. The hint is on unless you turn it off, and
+    turning it off only hides it from you.
+  </p>
+);
+
 const button = "border border-foreground px-5 py-3";
 const field = "w-full border border-foreground/40 bg-transparent p-3";
 
@@ -52,14 +64,16 @@ export default async function MatchPage({ searchParams }: PageProps<"/match">) {
   const user = await getCollegeUser();
   const adult = user?.app_metadata.adult === true;
   const used = adult ? (await listPicks()).length : 0;
+  const hintOn = user?.app_metadata.match_hint_off !== true;
+  const picked = adult && (await hasBeenPicked());
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-start gap-8 px-6 py-12">
       <header>
         <h1 className="text-5xl leading-tight font-medium">Secret Match</h1>
         <p className="mt-3 text-xl italic">
-          Nothing is shown to anyone unless you both pick each other. Results
-          come out Friday 8pm.
+          Who you picked is not shown to them unless you both pick each other.
+          Results come out Friday 8pm.
         </p>
       </header>
       <Countdown />
@@ -69,6 +83,14 @@ export default async function MatchPage({ searchParams }: PageProps<"/match">) {
           {messages[result]}
         </p>
       )}
+
+      {picked && (
+        <p className="border-l-2 border-foreground pl-4 font-medium">
+          Someone has picked you
+        </p>
+      )}
+
+      {!adult && hintExplained}
 
       {!user ? (
         <form action={signInWithGoogle}>
@@ -117,6 +139,15 @@ export default async function MatchPage({ searchParams }: PageProps<"/match">) {
           </section>
 
           <section className="w-full space-y-4 border-t border-foreground/20 pt-8">
+            <h2 className="text-2xl font-medium">Hint: {hintOn ? "on" : "off"}</h2>
+            {hintExplained}
+            <form action={setHintForm}>
+              <input type="hidden" name="on" value={hintOn ? "no" : "yes"} />
+              <button className={button}>Turn hint {hintOn ? "off" : "on"}</button>
+            </form>
+          </section>
+
+          <section className="w-full space-y-4 border-t border-foreground/20 pt-8">
             <h2 className="text-2xl font-medium">Stop matching for me</h2>
             <form action={stopMatchingForm} className="flex flex-col items-start gap-4">
               <label className="flex gap-3">
@@ -129,6 +160,7 @@ export default async function MatchPage({ searchParams }: PageProps<"/match">) {
         </>
       )}
 
+      <InviteLink />
       <Link href="/">Back to confessions</Link>
     </main>
   );

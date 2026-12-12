@@ -123,3 +123,11 @@ Update this section at the end of every stage.
 - "Stop matching" is a one-time delete, not a stored on/off setting. Old declined match rows from removed picks stay (hashes only).
 - Not built: results at Friday 8pm. Nothing happens at that time yet. `listMatches` does not check the time: it must before any screen uses it.
 - Privacy page has a Secret Match section. Keep it true if the stored data changes.
+
+**Stage 11: invite link and hint (2026-12-12, branch `feature/match-hint-invite`)**
+
+- Done: "Invite a friend" on `/match` (always the plain `/match` address); "Someone has picked you" hint (yes/no only); Secret Match explained on `/match` before the 18+ step, and on Privacy and Rules. No SQL change.
+- The hint is on by default. The off switch is the reader's own (`app_metadata.match_hint_off`); a picker cannot stop the other person seeing the hint.
+- The hint shows as soon as a pick exists, before Friday.
+- "Admin can't see picks" means no page shows them. The owner holds `PEPPER` and the database, so the pages say it could be worked out.
+- Not tried with a signed-in account.

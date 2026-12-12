@@ -107,6 +107,28 @@ export async function removeAllPicks() {
   for (const pick of await listPicks()) await removePick(pick.id);
 }
 
+// Only yes or no. Never who, how many, or anything about them.
+export async function hasBeenPicked() {
+  const user = await getAdultPicker();
+  if (user.app_metadata.match_hint_off === true) return false;
+  const { data, error } = await createAdminClient()
+    .from("picks")
+    .select("level")
+    .eq("target_hash", personHash(user.email!))
+    .limit(1);
+  if (error) throw new Error("Could not load the hint");
+  return data.length > 0;
+}
+
+export async function setHint(on: boolean) {
+  const user = await getAdultPicker();
+  const { error } = await createAdminClient().auth.admin.updateUserById(
+    user.id,
+    { app_metadata: { match_hint_off: !on } },
+  );
+  if (error) throw new Error("Could not save");
+}
+
 // Deletes my picks and every match made from them.
 export async function stopMatching() {
   const user = await getAdultPicker();
@@ -138,6 +160,11 @@ export async function stopMatching() {
 // The forms on /match. Only a short code goes in the address, never an email.
 export async function confirmAdultForm(formData: FormData) {
   if (formData.get("adult") === "on") await confirmAdult();
+  redirect("/match");
+}
+
+export async function setHintForm(formData: FormData) {
+  await setHint(formData.get("on") === "yes");
   redirect("/match");
 }
 

@@ -37,21 +37,22 @@ export default function PrivacyPage() {
       </p>
 
       <h2 className="pt-4 text-2xl font-medium">Secret Match</h2>
+      <p>
+        You pick a college email and a level. A salted hash is a scrambled code
+        made with a secret key; it cannot be read back as an email.
+      </p>
+      <h3 className="text-xl font-medium">Stored</h3>
       <ul className="list-disc space-y-3 pl-5">
         <li>
-          For each pick: a scrambled code (a keyed hash) made from your email
-          and one made from theirs, the level and the time. The emails
-          themselves are not saved with the pick. This applies even if the
-          person you pick has never used the site.
+          For each pick: salted hashes of you, of the person you picked and of
+          the two of you as a pair (one in each direction), the level and the
+          time. This applies even if that person has never used the site.
         </li>
         <li>
-          For each match: a code made from the two picks, the level, its status
-          and the week. Also a daily count of your new picks, and a note on your
-          account that you said you are 18 or older.
-        </li>
-        <li>
-          The admin is not shown who picked whom. However, anyone who holds both
-          the database and the secret key behind the codes could work it out.
+          For each match: the two pair hashes joined, the level, its status and
+          the week. Also a daily count of your new picks, and notes on your
+          account that you said you are 18 or older and whether you turned the
+          hint off.
         </li>
         <li>
           Removing a pick deletes it. If it had matched, the match stays stored
@@ -62,6 +63,25 @@ export default function PrivacyPage() {
           Declined matches from picks you removed earlier stay.
         </li>
       </ul>
+      <h3 className="text-xl font-medium">Not stored</h3>
+      <p>
+        No email, name, branch or year of you or the person you picked is saved
+        with a pick or a match.
+      </p>
+      <h3 className="text-xl font-medium">What the admin can see</h3>
+      <p>
+        The admin cannot see picks on the site: no page shows them. The limit:
+        whoever holds both the database and the secret key, which includes the
+        person who runs this site, could work out who picked whom by testing
+        college emails against the hashes.
+      </p>
+      <h3 className="text-xl font-medium">The hint</h3>
+      <p>
+        If someone has picked you, the Secret Match page says &quot;Someone has
+        picked you&quot;, without who, how many, branch or year. It is on by
+        default, so the person you pick may see it before any match. You can
+        turn it off on that page; this only hides it from you.
+      </p>
 
       <h2 className="pt-4 text-2xl font-medium">Deleting your account</h2>
       <p>
