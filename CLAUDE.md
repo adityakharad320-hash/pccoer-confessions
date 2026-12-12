@@ -43,5 +43,9 @@ Update this section at the end of every stage.
 
 - Done: empty Next.js app created, Supabase libraries installed, git set up, first commit.
 - No features built. The home page is still the Next.js starter page.
-- Next: create the Supabase account and project, then add the keys to `.env.local`.
+**Stage 2: Supabase connection (2026-12-12)**
+
+- Done: Supabase project `pccoer-confessions` created; `.env.local` filled in; URL and both keys tested and working.
+- `.env.local` holds `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, `ADMIN_EMAIL`, `EMAIL_HASH_SALT`.
+- Next: choose the sign-in method. `pccoer.in` mail is handled by Google, so Google sign-in limited to that domain is the likely choice (not yet confirmed or set up).
 - Open question before building posting: a salted hash of a college email can be reversed by anyone who has both the salt and the database (they can hash every student's address and compare). Decide where the hash is stored so it does not identify a post's author.
