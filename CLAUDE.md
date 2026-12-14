@@ -27,6 +27,7 @@ src/app/rules/  public rules page
 src/app/privacy/ public privacy page
 src/app/removal/ how to remove a post
 src/app/match/  Secret Match page and server functions
+src/app/compliments/ compliments wall and server functions
 supabase/       SQL to run by hand in Supabase
 public/         images and other static files
 .env.local      secrets on this computer (never committed)
@@ -131,3 +132,14 @@ Update this section at the end of every stage.
 - The hint shows as soon as a pick exists, before Friday.
 - "Admin can't see picks" means no page shows them. The owner holds `PEPPER` and the database, so the pages say it could be worked out.
 - Not tried with a signed-in account.
+
+**Stage 12: Compliments (2026-12-14, branch `feature/compliments`)**
+
+- Done: `/compliments` (wall, form, "love this", report), admin Compliments tab (`/admin?tab=compliments`) with bulk actions, reports and CSV export; Rules, Privacy and navigation. `supabase/compliments.sql`.
+- Owner still to do: run `supabase/compliments.sql` in Supabase. Until then the page says it cannot load.
+- Tested: SQL on a local in-memory Postgres, lint, build, signed-out page. No signed-in or admin action has been tried.
+- Compliments hold no author data. The daily limit (2, India time) hash is in `compliment_limits` only. Love and report hashes differ for each compliment.
+- Compliments block any `@name`; confessions still allow plain `@Name`.
+- 3 reports hide a compliment. "Keep" marks them reviewed; the same people cannot report it again.
+- "check tone" word list is in `src/lib/checks.ts`. It only labels.
+- Nobody named is ever notified. Keep the Privacy page true if this changes.

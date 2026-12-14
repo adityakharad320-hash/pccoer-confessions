@@ -35,6 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <footer className="mx-auto mt-auto w-full max-w-xl space-y-3 border-t border-foreground/20 px-6 py-10 text-base">
           <nav className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/">Confessions</Link>
+            <Link href="/compliments">Compliments</Link>
             <Link href="/rules">Rules</Link>
             <Link href="/removal">Remove a post</Link>
             <Link href="/privacy">Privacy</Link>

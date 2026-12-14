@@ -39,6 +39,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         <h1 className="text-5xl leading-tight font-medium">Say it here.</h1>
         <p className="mt-1 text-xl italic">Anonymous. Reviewed before it appears.</p>
       </header>
+      <Link href="/compliments">Compliments</Link>
       <Link href="/rules">Rules</Link>
       {user && <Link href="/match">Secret Match</Link>}
 

@@ -18,3 +18,17 @@ export function mentionsPerson(text: string): boolean {
     /(?<![\w.])@\p{L}/u.test(text)
   );
 }
+
+// Compliments allow no "@" names at all, on top of the checks above.
+export function hasComplimentContactDetails(text: string): boolean {
+  return hasContactDetails(text) || /@\s*[\p{L}\p{N}_]/u.test(text);
+}
+
+// Words that may make a compliment backhanded or about looks or bodies.
+// It only labels the compliment for the admin; it blocks nothing.
+const toneWords =
+  /\b(?:ugly|fat|skinny|thin|stupid|dumb|idiot|loser|weird|annoying|lol sure|yeah right|for once|actually|not bad for|hot|sexy|cute|pretty|beautiful|handsome|body|figure|looks)\b/i;
+
+export function needsToneCheck(text: string): boolean {
+  return toneWords.test(text);
+}

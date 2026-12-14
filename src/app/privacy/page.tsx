@@ -83,6 +83,34 @@ export default function PrivacyPage() {
         turn it off on that page; this only hides it from you.
       </p>
 
+      <h2 className="pt-4 text-2xl font-medium">Compliments</h2>
+      <ul className="list-disc space-y-3 pl-5">
+        <li>
+          Stored with a compliment: its text, the &quot;to:&quot; words if you
+          wrote any, its date, whether it was approved, and how many loves it
+          has. Nothing about who wrote it.
+        </li>
+        <li>
+          People named in a compliment are never notified, emailed or messaged,
+          and are never stored as accounts or links. The name is only text.
+        </li>
+        <li>
+          To limit you to 2 compliments a day, a salted hash of your email is
+          kept with a count. It is not attached to any compliment, and old days
+          are deleted the next time someone writes on a later day.
+        </li>
+        <li>
+          When you press &quot;love this&quot; or &quot;report&quot;, a salted
+          hash is kept with that compliment so it counts only once. It is
+          different for every compliment.
+        </li>
+        <li>
+          The limit: whoever holds both the database and the secret key, which
+          includes the person who runs this site, could test college emails to
+          work out who loved or reported a compliment.
+        </li>
+      </ul>
+
       <h2 className="pt-4 text-2xl font-medium">Deleting your account</h2>
       <p>
         Write to <span className="break-all font-medium">{CONTACT_EMAIL}</span>{" "}

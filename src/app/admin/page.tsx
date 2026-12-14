@@ -1,13 +1,32 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { mentionsPerson } from "@/lib/checks";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getAdminUser } from "@/lib/supabase/server";
 import { moderate } from "./actions";
+import { Compliments } from "./compliments";
 
 export const instant = false;
 
-export default async function AdminPage() {
+const tabs = (current: string) => (
+  <nav className="flex gap-5">
+    <Link href="/admin" aria-current={current === "posts" ? "page" : undefined}>Confessions</Link>
+    <Link href="/admin?tab=compliments" aria-current={current === "compliments" ? "page" : undefined}>Compliments</Link>
+  </nav>
+);
+
+export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   if (!(await getAdminUser())) notFound();
+
+  if ((await searchParams).tab === "compliments") {
+    return (
+      <main className="mx-auto w-full max-w-xl space-y-6 px-6 py-12">
+        <h1 className="text-4xl leading-tight font-medium">Moderation</h1>
+        {tabs("compliments")}
+        <Compliments />
+      </main>
+    );
+  }
 
   const { data: posts, error } = await createAdminClient()
     .from("posts")
@@ -19,6 +38,7 @@ export default async function AdminPage() {
   return (
     <main className="mx-auto w-full max-w-xl space-y-6 px-6 py-12">
       <h1 className="text-4xl leading-tight font-medium">Moderation</h1>
+      {tabs("posts")}
       {error && <p role="alert" className="border-l-2 border-foreground pl-4 font-medium">Could not load posts.</p>}
       {posts?.length === 0 && <p>Nothing to review.</p>}
       {posts?.map((post) => (

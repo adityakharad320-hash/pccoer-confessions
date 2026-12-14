@@ -17,6 +17,10 @@ export default function RulesPage() {
           social media handles and links.
         </li>
         <li>Every post is reviewed before it appears.</li>
+        <li>
+          Compliments must be kind and sincere. Anything backhanded, or about
+          looks or bodies, is rejected.
+        </li>
       </ul>
 
       <h2 className="pt-4 text-2xl font-medium">Secret Match</h2>
