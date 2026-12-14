@@ -1,2 +1,2 @@
 // Shown on the public Privacy and Removal pages.
-export const CONTACT_EMAIL = "[YOUR CONTACT EMAIL]";
+export const CONTACT_EMAIL = "loginacc200@gmail.com";

@@ -143,3 +143,6 @@ Update this section at the end of every stage.
 - 3 reports hide a compliment. "Keep" marks them reviewed; the same people cannot report it again.
 - "check tone" word list is in `src/lib/checks.ts`. It only labels.
 - Nobody named is ever notified. Keep the Privacy page true if this changes.
+- 2026-12-14: contact email set in `src/lib/contact.ts`. The owner had the iCall helpline removed from the footer, so the site shows no helpline and has no self-harm handling.
+- 2026-12-14: `supabase/compliments.sql` run in Supabase; page and admin tab load. Sending and approving not tried.
+- Keep the owner anonymous: commit only as `loginacc200 <loginacc200@gmail.com>` (set in this repo's git config). Never put the owner's name or personal email in files or commits.

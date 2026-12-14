@@ -41,12 +41,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/removal">Remove a post</Link>
             <Link href="/privacy">Privacy</Link>
           </nav>
-          <p>
-            If you&apos;re struggling, iCall:{" "}
-            <a href="tel:9152987821">
-              9152987821
-            </a>
-          </p>
         </footer>
       </body>
     </html>

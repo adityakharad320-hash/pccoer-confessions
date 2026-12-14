@@ -57,7 +57,15 @@ function Queue({ title, items, actions }: { title: string; items: Item[]; action
 }
 
 export async function Compliments() {
-  const items = await loadCompliments();
+  const items = await loadCompliments().catch(() => null);
+  if (!items) {
+    return (
+      <p role="alert" className="border-l-2 border-foreground pl-4 font-medium">
+        Could not load compliments. If this is new, run supabase/compliments.sql
+        in Supabase, then reload.
+      </p>
+    );
+  }
   const live = items.filter((i) => i.status === "approved");
 
   return (
