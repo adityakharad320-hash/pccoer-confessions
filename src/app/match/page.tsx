@@ -4,15 +4,16 @@ import { COLLEGE_DOMAIN } from "@/lib/college";
 import { getCollegeUser } from "@/lib/supabase/server";
 import {
   addPickForm,
+  checkMatchForm,
   confirmAdultForm,
   hasBeenPicked,
+  listMatches,
   listPicks,
   removeAllForm,
   removePickForm,
   setHintForm,
   stopMatchingForm,
 } from "./actions";
-import { Countdown } from "./countdown";
 import { InviteLink } from "./invite";
 
 // This page depends on who is signed in, so it is built fresh for each visit.
@@ -29,6 +30,7 @@ const messages: Record<string, string> = {
   self: "You cannot pick yourself.",
   max_active: "You already have 5 picks. Remove one first.",
   max_today: "You have added 5 picks today. Try again tomorrow.",
+  no_match: "No match with that email yet.",
 };
 
 const levels = [
@@ -60,12 +62,14 @@ function EmailInput() {
 }
 
 export default async function MatchPage({ searchParams }: PageProps<"/match">) {
-  const { result } = await searchParams;
+  const { result, level } = await searchParams;
   const user = await getCollegeUser();
   const adult = user?.app_metadata.adult === true;
   const used = adult ? (await listPicks()).length : 0;
   const hintOn = user?.app_metadata.match_hint_off !== true;
   const picked = adult && (await hasBeenPicked());
+  const matches = adult ? (await listMatches()).length : 0;
+  const matchLevel = levels.find(([value]) => value === level)?.[1];
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-1 flex-col items-start gap-8 px-6 py-12">
@@ -73,14 +77,27 @@ export default async function MatchPage({ searchParams }: PageProps<"/match">) {
         <h1 className="text-5xl leading-tight font-medium">Secret Match</h1>
         <p className="mt-3 text-xl italic">
           Who you picked is not shown to them unless you both pick each other.
-          Results come out Friday 8pm.
+          A match shows as soon as you both do.
         </p>
       </header>
-      <Countdown />
 
       {typeof result === "string" && messages[result] && (
         <p role="status" className="border-l-2 border-foreground pl-4 font-medium">
           {messages[result]}
+        </p>
+      )}
+
+      {result === "matched" && matches > 0 && (
+        <p role="status" className="border-l-2 border-accent pl-4 text-2xl font-medium">
+          It&apos;s a match! You picked each other.
+          {matchLevel && ` Level: ${matchLevel}.`}
+        </p>
+      )}
+
+      {matches > 0 && (
+        <p className="font-medium">
+          You have {matches} {matches === 1 ? "match" : "matches"}. To see who,
+          check their email below.
         </p>
       )}
 
@@ -121,6 +138,15 @@ export default async function MatchPage({ searchParams }: PageProps<"/match">) {
             </fieldset>
             <button className={button}>Save pick</button>
           </form>
+
+          <section className="w-full space-y-4 border-t border-foreground/20 pt-8">
+            <h2 className="text-2xl font-medium">Check a match</h2>
+            <p>Type the email of someone you picked.</p>
+            <form action={checkMatchForm} className="flex flex-col items-start gap-4">
+              <EmailInput />
+              <button className={button}>Check</button>
+            </form>
+          </section>
 
           <section className="w-full space-y-4 border-t border-foreground/20 pt-8">
             <h2 className="text-2xl font-medium">Remove a pick</h2>

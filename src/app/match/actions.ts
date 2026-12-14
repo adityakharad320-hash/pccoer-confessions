@@ -54,7 +54,7 @@ export async function addPick(targetEmail: string, level: string) {
   });
   if (error) throw new Error("Could not save the pick");
   // "locked" means they already matched. Saying so would give the result away
-  // before Match Night, so it looks the same as a normal save.
+  // here; addPickForm then shows the match.
   if (data === "locked") return "ok";
   return data as "ok" | "self" | "max_active" | "max_today";
 }
@@ -92,6 +92,17 @@ export async function listMatches() {
     status: string;
     week: string;
   }[];
+}
+
+// My match with this person, if we have picked each other. It only ever
+// looks at the signed-in student's own picks.
+export async function findMatch(targetEmail: string) {
+  const user = await getAdultPicker();
+  const { pair } = pairHashes(
+    personHash(user.email!),
+    personHash(String(targetEmail)),
+  );
+  return (await listMatches()).find((match) => match.pick_id === pair);
 }
 
 // The student types the email again, as only hashes are stored.
@@ -173,7 +184,23 @@ export async function addPickForm(formData: FormData) {
     String(formData.get("email") ?? ""),
     String(formData.get("level") ?? ""),
   );
+  // A match is shown the moment both people have picked each other.
+  if (result === "ok") {
+    const match = await findMatch(String(formData.get("email") ?? ""));
+    if (match) redirect(`/match?result=matched&level=${match.level}`);
+  }
   redirect(`/match?result=${result}`);
+}
+
+export async function checkMatchForm(formData: FormData) {
+  const email = String(formData.get("email") ?? "");
+  if (!isCollegeEmail(normaliseEmail(email))) redirect("/match?result=bad_email");
+  const match = await findMatch(email);
+  redirect(
+    match
+      ? `/match?result=matched&level=${match.level}`
+      : "/match?result=no_match",
+  );
 }
 
 export async function removePickForm(formData: FormData) {
